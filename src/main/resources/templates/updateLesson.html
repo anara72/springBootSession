@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Update Lesson</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<h1 class="m-3">Update Lesson</h1>
+
+<form th:method="POST" th:action="@{/lessons/update/{id}(id=${lesson.id})}" th:object="${lesson}" class="m-3">
+    <div>
+        <label for="title">Title</label>
+        <input type="text" th:field="*{title}" id="title" class="form-control">
+    </div>
+
+    <div>
+        <label for="publishDate">PublisherDate</label>
+        <input type="date" th:field="*{publishDate}" id="publishDate" class="form-control">
+    </div>
+
+    <div>
+        <label for="description">Description</label>
+        <input type="text" th:field="*{description}" id="description" class="form-control">
+    </div>
+
+
+
+    <button type="submit" class="btn btn-success mt-3">Update Lesson</button>
+
+</form>
+
+</body>
+</html>

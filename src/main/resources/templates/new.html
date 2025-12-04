@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>All Instructors</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="container mt-4">
+
+    <table class="table table-striped table-bordered">
+        <thead class="table-dark">
+        <tr>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Email</th>
+            <th>Phone Number</th>
+            <th>Update</th>
+            <th>Delete</th>
+            <th>Assign to Course</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="instructor : ${AllInstructors}">
+            <td th:text="${instructor.firstName}"></td>
+            <td th:text="${instructor.lastName}"></td>
+            <td th:text="${instructor.email}"></td>
+            <td th:text="${instructor.phoneNumber}"></td>
+
+            <td>
+                <a th:href="@{/instructors/{id}(id=${instructor.id})}" class="btn btn-primary btn-sm">Update</a>
+            </td>
+
+            <td>
+                <a th:href="@{/instructors/delete/{id}(id=${instructor.id})}" class="btn btn-danger btn-sm">Delete</a>
+            </td>
+        </tr>
+        <form th:action="@{/instructor/assign/{instructorId}(instructorId=${instrucroe.id})}" method="post" class="d-flex gap-2">
+            <select name="courseId" class="form-select">
+                <option th:each="course : ${allcourses}"
+                        th:value="${course.id}"
+                        th:text="${course.title}">
+                </option>
+            </select>
+            <button type="submit" class="btn btn-success btn-sm">Assign</button>
+
+        </form>
+
+        </tbody>
+    </table>
+
+    <a th:href="@{/instructors/new}" class="btn btn-success mt-3">Create New Instructor</a>
+    <a th:href="@{/courses}" class="btn btn-secondary mt-3">Back</a>
+
+</div>
+
+</body>
+</html>
+@PostMapping("/assign/{lessonId}")
+public String assignLessonToCourse(@PathVariable Long lessonId,
+@RequestParam Long courseId) {
+lessonService.assignLessonToCourse(lessonId, courseId);
+return "redirect:/lessons";
+}
+@PostMapping("/save/{courseId}")
+public String saveInstructor(@PathVariable Long courseId, @PathVariable Long instructorId,
+@ModelAttribute Instructor instructor) {
+instructorService.assignInstructorToCourse(courseId, instructorId);
+return "redirect:/instructors/" + courseId;
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>All Instructors</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="container mt-4">
+
+    <table class="table table-striped table-bordered">
+        <thead class="table-dark">
+        <tr>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Email</th>
+            <th>Phone Number</th>
+            <th>Update</th>
+            <th>Delete</th>
+            <th>Assign to Course</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="instructor : ${findAllInstructors}">
+            <td th:text="${instructor.firstName}"></td>
+            <td th:text="${instructor.lastName}"></td>
+            <td th:text="${instructor.email}"></td>
+            <td th:text="${instructor.phoneNumber}"></td>
+
+            <td>
+                <a th:href="@{/instructors/update/{id}(id=${instructor.id})}" class="btn btn-primary btn-sm">Update</a>
+            </td>
+
+            <td>
+                <a th:href="@{/instructors/delete/{id}(id=${instructor.id})}" class="btn btn-danger btn-sm">Delete</a>
+            </td>
+            <td>
+                <form th:action="@{/instructors/assign/{instructorId}(instructorId=${instructor.id})}" method="post" class="d-flex gap-2">
+                    <select name="courseId" class="form-select">
+                        <option th:each="course:${allcourses}"
+                                th:value="${course.id}"
+                                th:text="${course.title}">
+                        </option>
+                    </select>
+
+                    <button type="submit" class="btn btn-success btn-sm">Assign</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+
+    </table>
+
+    <a th:href="@{/instructors/new}" class="btn btn-success mt-3">Create New Instructor</a>
+    <a th:href="@{/courses}" class="btn btn-secondary mt-3">Back</a>
+
+</div>
+
+</body>
+</html>

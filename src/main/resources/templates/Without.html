@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lessons Not Assigned to Course</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container mt-4">
+    <h2>Lessons not assigned to this Course</h2>
+
+    <table class="table table-bordered table-hover mt-3">
+        <thead class="table-light">
+        <tr>
+            <th>ID</th>
+            <th>Lesson Name</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="lesson : ${lessons}">
+            <td th:text="${lesson.id}"></td>
+            <td th:text="${lesson.name}"></td>
+            <td>
+                <a th:href="@{/courses/assign-lesson/{courseId}/{lessonId}(courseId=${courseId}, lessonId=${lesson.id})}"
+                   class="btn btn-success btn-sm">
+                    Assign
+                </a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <a th:href="@{/courses}" class="btn btn-secondary mt-3">Back</a>
+</div>
+
+</body>
+</html>

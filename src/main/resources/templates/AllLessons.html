@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>All Lessons</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="container mt-4">
+
+    <table class="table table-striped table-bordered">
+        <thead class="table-dark">
+        <tr>
+            <th>Title</th>
+            <th>Publish Date</th>
+            <th>Description</th>
+            <th>Update</th>
+            <th>Delete</th>
+            <th>Assign to Course</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="lesson:${findAlllessons}">
+            <td th:text="${lesson.title}"></td>
+            <td th:text="${lesson.publishDate}"></td>
+            <td th:text="${lesson.description}"></td>
+
+            <td>
+                <a th:href="@{/lessons/{id}(id=${lesson.id})}" class="btn btn-primary btn-sm">Update</a>
+            </td>
+
+            <td>
+                <a th:href="@{/lessons/delete/{id}(id=${lesson.id})}" class="btn btn-danger btn-sm">Delete</a>
+            </td>
+
+            <td>
+                <form th:action="@{/lessons/assign/{lessonId}(lessonId=${lesson.id})}" method="post" class="d-flex gap-2">
+                    <select name="courseId" class="form-select">
+                        <option th:each="course : ${allcourses}"
+                                th:value="${course.id}"
+                                th:text="${course.title}">
+                        </option>
+                    </select>
+                    <button type="submit" class="btn btn-success btn-sm">Assign</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <a th:href="@{/lessons/new}" class="btn btn-success mt-3">Create New Lesson</a>
+    <a th:href="@{/courses}" class="btn btn-secondary mt-3">Back</a>
+
+</div>
+
+</body>
+</html>
+
+
